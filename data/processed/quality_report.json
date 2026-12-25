@@ -1,0 +1,43 @@
+{
+  "source": "DarkMatterNet / Kaggle, dataset version 269",
+  "full": {
+    "rows": 2958948,
+    "symbols": 503,
+    "minDate": "2000-01-03",
+    "maxDate": "2026-12-23",
+    "issues": {
+      "malformed": 0,
+      "invalidPricesOrVolume": 1,
+      "outOfOrder": 0,
+      "repeatedAdjacentKeys": 0
+    },
+    "invalidExamples": [
+      {
+        "date": "2021-05-05",
+        "symbol": "HUBB",
+        "open": 179.11858799534548,
+        "high": 181.54973459401094,
+        "low": 179.3288096709893,
+        "close": 181.0836181640625,
+        "volume": 127234
+      }
+    ]
+  },
+  "sample": {
+    "rows": 5984,
+    "symbols": 8,
+    "minDate": "2024-01-02",
+    "maxDate": "2026-12-23",
+    "counts": {
+      "AAPL": 748,
+      "AMZN": 748,
+      "GOOGL": 748,
+      "JPM": 748,
+      "META": 748,
+      "MSFT": 748,
+      "NVDA": 748,
+      "TSLA": 748
+    }
+  },
+  "checks": "Numeric and OHLC bounds, nonnegative volume, per-symbol date ordering and adjacent repeated keys. No exchange calendar or upstream price verification."
+}

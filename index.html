@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a30">
+  <meta name="color-scheme" content="light">
+  <title>Northstar — Market Terminal</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#overview" aria-label="Northstar overview">
+        <img src="./assets/mark.svg" alt="" width="38" height="38">
+        <span><strong>Northstar</strong><small>Market terminal</small></span>
+      </a>
+      <div class="nav-label">Workspace</div>
+      <nav id="navigation"></nav>
+      <div class="side-bottom">
+        <div class="connection-card">
+          <div class="connection-title"><span class="pulse-dot"></span> Market feed</div>
+          <p id="side-feed">Simulated market data</p>
+          <button id="feed-settings" class="side-connect">Manage feed <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="profile"><span class="profile-avatar">PW</span><span><strong>Paper workspace</strong><small>Local account</small></span></div>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Workspace</span><span class="crumb-divider">/</span><strong id="crumb">Overview</strong></div>
+        <div class="top-actions">
+          <button id="search-button" class="search-button"></button>
+          <span class="top-separator"></span>
+          <span id="feed-status" class="feed-status"><i></i> Demo feed</span>
+        </div>
+      </header>
+      <main id="main" tabindex="-1"><div class="loading">Loading market data…</div></main>
+    </div>
+  </div>
+  <dialog id="modal" aria-labelledby="modal-title"><div id="modal-content"></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
