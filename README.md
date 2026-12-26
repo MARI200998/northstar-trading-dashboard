@@ -40,6 +40,19 @@ The app uses eight symbols from [DarkMatterNet's S&P 500 dataset on Kaggle](http
 
 The demo intraday candles and price updates are simulated. Paper orders execute locally at the displayed quote without fees, slippage or exchange routing. No brokerage account is connected. The portfolio and activity are specific to the browser and can be reset in **Manage feed**.
 
+## Publish on Vercel
+
+The repository includes `vercel.json` for a static production build:
+
+- Build command: `npm run build`
+- Output directory: `dist`
+- Runtime: no environment variables are required for the demo
+- Live Finnhub tokens are entered in the browser and are never persisted
+
+In Vercel, import the GitHub repository and keep the project root at the repository root. The checked-in configuration is sufficient; no framework preset is required. Pushes to the connected production branch trigger a deployment.
+
+The current production URL is [northstar-trading-dashboard-three.vercel.app](https://northstar-trading-dashboard-three.vercel.app).
+
 ## Publish on GitHub
 
 Push this repository to your GitHub repository. The app is static and can be hosted with GitHub Pages.
@@ -73,6 +86,8 @@ src/chart.js               Canvas charts and sparklines
 src/styles.css             Responsive styling
 data/processed/            Bundled sample and validation report
 scripts/prepare-data.mjs    Rebuild sample from extracted source data
+scripts/build.mjs          Create the static Vercel build in dist/
 tests/                     Automated tests
 server.mjs                 Local static server
+vercel.json                Vercel build and security headers
 ~~~

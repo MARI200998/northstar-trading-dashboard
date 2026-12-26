@@ -6,6 +6,7 @@
   "description": "A responsive market dashboard with live quotes and local paper trading.",
   "scripts": {
     "start": "node server.mjs",
+    "build": "node scripts/build.mjs",
     "test": "node --test tests/*.test.js"
   },
   "engines": { "node": ">=20" }

@@ -43,7 +43,7 @@ export class MarketChart {
     ctx.scale(dpr, dpr);
     ctx.font = '11px Inter, system-ui, sans-serif';
     if (!data.length) {
-      ctx.fillStyle = '#768198'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#8592aa'; ctx.textAlign = 'center';
       ctx.fillText('Waiting for market trades…', width / 2, height / 2);
       return;
     }
@@ -58,30 +58,30 @@ export class MarketChart {
     ctx.lineWidth = 1; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
     for (let i = 0; i <= 4; i++) {
       const yy = 8 + i * (priceBottom - 8) / 4;
-      ctx.strokeStyle = '#e9edf4'; ctx.beginPath(); ctx.moveTo(0, Math.round(yy) + .5); ctx.lineTo(plot, Math.round(yy) + .5); ctx.stroke();
-      ctx.fillStyle = '#778399';
+      ctx.strokeStyle = '#26354f'; ctx.beginPath(); ctx.moveTo(0, Math.round(yy) + .5); ctx.lineTo(plot, Math.round(yy) + .5); ctx.stroke();
+      ctx.fillStyle = '#8492aa';
       ctx.fillText(number.format(max - i * (max - min) / 4), plot + 9, yy);
     }
     const labels = width < 500 ? 4 : 6;
     for (let i = 0; i < labels; i++) {
       const index = Math.round(i * (data.length - 1) / (labels - 1));
       const xx = x(index);
-      ctx.strokeStyle = '#edf0f6'; ctx.setLineDash([3, 4]); ctx.beginPath();
+      ctx.strokeStyle = '#203049'; ctx.setLineDash([3, 4]); ctx.beginPath();
       ctx.moveTo(xx, 8); ctx.lineTo(xx, height - bottom); ctx.stroke(); ctx.setLineDash([]);
       const candle = data[index];
       const label = this.intraday ? clock.format(new Date(candle.time)) : candle.date.slice(5).replace('-', '/');
       ctx.textAlign = i === 0 ? 'left' : i === labels - 1 ? 'right' : 'center';
-      ctx.fillStyle = '#778399'; ctx.fillText(label, i === 0 ? 2 : i === labels - 1 ? plot - 2 : xx, height - 12);
+      ctx.fillStyle = '#8492aa'; ctx.fillText(label, i === 0 ? 2 : i === labels - 1 ? plot - 2 : xx, height - 12);
     }
     const maxVolume = Math.max(1, ...data.map(c => c.volume || 0));
     data.forEach((c, i) => {
       const up = c.close >= c.open;
       const barWidth = Math.max(1, Math.min(11, step * .64));
       const vh = (c.volume || 0) / maxVolume * volumeHeight;
-      ctx.fillStyle = up ? '#bce5dc' : '#f3cbd0';
+      ctx.fillStyle = up ? '#1e5f57' : '#713545';
       ctx.fillRect(x(i) - barWidth / 2, height - bottom - vh, barWidth, vh);
       if (this.type === 'candles') {
-        ctx.strokeStyle = ctx.fillStyle = up ? '#15977f' : '#d95f70';
+        ctx.strokeStyle = ctx.fillStyle = up ? '#36c8a4' : '#ef7088';
         ctx.beginPath(); ctx.moveTo(x(i), y(c.high)); ctx.lineTo(x(i), y(c.low)); ctx.stroke();
         ctx.fillRect(x(i) - barWidth / 2, Math.min(y(c.open), y(c.close)), barWidth, Math.max(1.5, Math.abs(y(c.open) - y(c.close))));
       }
@@ -102,7 +102,7 @@ export class MarketChart {
     if (this.pointer !== null && this.pointer >= 0 && this.pointer < plot) {
       const index = Math.min(data.length - 1, Math.floor(this.pointer / step));
       const xx = x(index), yy = y(data[index].close);
-      ctx.strokeStyle = '#8390a7'; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = '#62718e'; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
       ctx.beginPath(); ctx.moveTo(xx, 8); ctx.lineTo(xx, height - bottom); ctx.moveTo(0, yy); ctx.lineTo(plot, yy); ctx.stroke(); ctx.setLineDash([]);
       ctx.fillStyle = '#4569ff'; ctx.beginPath(); ctx.arc(xx, yy, 3.5, 0, Math.PI * 2); ctx.fill();
       this.onHover(data[index]);
